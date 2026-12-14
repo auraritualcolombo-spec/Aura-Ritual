@@ -1,0 +1,274 @@
+@import "tailwindcss";
+
+:root {
+  --radius: 0.25rem;
+  --background: oklch(20% 0.035 160);
+  --foreground: oklch(94% 0.025 85);
+  --card: oklch(24% 0.04 160);
+  --card-foreground: oklch(94% 0.025 85);
+  --primary: oklch(76% 0.11 78);
+  --primary-foreground: oklch(18% 0.03 160);
+  --secondary: oklch(28% 0.045 160);
+  --secondary-foreground: oklch(94% 0.025 85);
+  --muted: oklch(26% 0.04 160);
+  --muted-foreground: oklch(75% 0.03 100);
+  --accent: oklch(55% 0.09 55);
+  --accent-foreground: oklch(96% 0.02 85);
+  --border: oklch(76% 0.11 78 / 0.25);
+  --cream: oklch(95% 0.025 88);
+  --cream-foreground: oklch(22% 0.04 160);
+  --gold: oklch(78% 0.11 78);
+}
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Jost", system-ui, -apple-system, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-cream: var(--cream);
+  --color-cream-foreground: var(--cream-foreground);
+  --color-gold: var(--gold);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+.text-gold {
+  color: var(--gold);
+}
+
+.bg-gold {
+  background-color: var(--primary);
+}
+
+/* Subtle editorial scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
+}
+
+.animate-marquee {
+  animation: marquee var(--duration, 40s) linear infinite;
+}
+
+/* Kinetic Navigation Menu */
+.nav-close-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  border: 1px solid oklch(76% 0.11 78 / 0.35);
+  background: oklch(20% 0.035 160 / 0.55);
+  backdrop-filter: blur(8px);
+  padding: 0.5rem 1rem;
+  color: var(--foreground);
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.nav-close-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.menu-button-text {
+  display: flex;
+  flex-direction: column;
+  height: 1.15em;
+  overflow: hidden;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  line-height: 1.15em;
+}
+
+.menu-button-text .p-large {
+  margin: 0;
+  height: 1.15em;
+  display: flex;
+  align-items: center;
+}
+
+.icon-wrap {
+  width: 0.875rem;
+  height: 0.875rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-button-icon {
+  width: 100%;
+  height: 100%;
+  transform-origin: center;
+}
+
+.nav-overlay-wrapper {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: none;
+  width: 100%;
+  height: 100dvh;
+}
+
+.nav-overlay-wrapper .overlay {
+  position: absolute;
+  inset: 0;
+  background: oklch(10% 0.02 160 / 0.72);
+  backdrop-filter: blur(4px);
+  cursor: pointer;
+}
+
+.nav-overlay-wrapper .menu-content {
+  position: relative;
+  margin-left: auto;
+  width: 100%;
+  max-width: 44rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 6.5rem 2.5rem 3rem;
+  overflow-y: auto;
+}
+
+@media (min-width: 768px) {
+  .nav-overlay-wrapper .menu-content {
+    padding: 7.5rem 4rem 3.5rem;
+  }
+}
+
+.nav-overlay-wrapper .menu-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.nav-overlay-wrapper .backdrop-layer {
+  position: absolute;
+  inset: 0;
+  background: oklch(17% 0.032 160);
+  border-left: 1px solid oklch(76% 0.11 78 / 0.25);
+}
+
+.nav-overlay-wrapper .backdrop-layer.first {
+  background: oklch(76% 0.11 78 / 0.25);
+}
+
+.nav-overlay-wrapper .backdrop-layer.second {
+  background: oklch(24% 0.04 160);
+}
+
+.nav-overlay-wrapper .ambient-background-shapes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.nav-overlay-wrapper .bg-shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.nav-overlay-wrapper .bg-shape.active {
+  opacity: 1;
+}
+
+.nav-overlay-wrapper .menu-content-wrapper {
+  position: relative;
+  z-index: 2;
+  my: auto;
+}
+
+.nav-overlay-wrapper .menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.nav-overlay-wrapper .menu-list-item {
+  overflow: hidden;
+}
+
+.nav-overlay-wrapper .nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  padding: 0.45rem 0;
+  text-decoration: none;
+  color: var(--foreground);
+  transition: color 0.3s ease;
+}
+
+.nav-overlay-wrapper .nav-link:hover {
+  color: var(--primary);
+}
+
+.nav-overlay-wrapper .nav-link-text {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-overlay-wrapper .nav-link:hover .nav-link-text {
+  transform: translateX(0.5rem);
+  font-style: italic;
+}
