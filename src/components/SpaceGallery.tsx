@@ -41,10 +41,11 @@ export function SpaceGallery({ onSelectMedia }: SpaceGalleryProps) {
             <video
               src={tour2.src}
               className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-              autoPlay
+              autoPlay={visible}
               muted
               loop
               playsInline
+              preload="none"
             />
             <span className="absolute right-3 bottom-3 flex h-8 w-8 items-center justify-center bg-background/70 text-foreground opacity-0 backdrop-blur-xs transition-opacity group-hover:opacity-100">
               <Expand className="h-3.5 w-3.5" />
@@ -78,12 +79,13 @@ export function SpaceGallery({ onSelectMedia }: SpaceGalleryProps) {
           >
             <video
               src={heroHighlight.src}
+              poster="/media/styling_stations.jpeg"
               className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
-              autoPlay
+              autoPlay={visible}
               muted
               loop
               playsInline
-              preload="auto"
+              preload="none"
             />
             <span className="absolute left-3 bottom-3 bg-background/80 px-2.5 py-1 text-[10px] uppercase tracking-[0.22em] text-primary backdrop-blur-xs">
               Highlight
@@ -121,10 +123,11 @@ export function SpaceGallery({ onSelectMedia }: SpaceGalleryProps) {
             <video
               src={tour1.src}
               className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-              autoPlay
+              autoPlay={visible}
               muted
               loop
               playsInline
+              preload="none"
             />
             <span className="absolute right-3 bottom-3 flex h-8 w-8 items-center justify-center bg-background/70 text-foreground opacity-0 backdrop-blur-xs transition-opacity group-hover:opacity-100">
               <Expand className="h-3.5 w-3.5" />

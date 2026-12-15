@@ -13,7 +13,7 @@ export function Hero() {
         muted
         loop
         playsInline
-        preload="auto"
+        preload="metadata"
         aria-label="Aura Ritual Colombo atmosphere"
         className="absolute inset-0 h-full w-full object-cover object-center transform-gpu contrast-[1.06] saturate-[1.08] brightness-[1.04]"
       />
